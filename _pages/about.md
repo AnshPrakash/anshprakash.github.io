@@ -24,7 +24,7 @@ latest_posts:
 ---
 
 {% assign contacts = site.data.socials %}
-[GitHub](https://github.com/{{ contacts.github_username }}) · [LinkedIn](https://www.linkedin.com/in/{{ contacts.linkedin_username }}/){% if contacts.email != blank %} · [Email](mailto:{{ contacts.email }}){% endif %}
+[GitHub](https://github.com/{{ contacts.github_username }}) · [LinkedIn](https://www.linkedin.com/in/{{ contacts.linkedin_username }}/) · [Google Scholar](https://scholar.google.com/citations?user={{ contacts.scholar_userid }}){% if contacts.email != blank %} · [Email](mailto:{{ contacts.email }}){% endif %}
 
 I’m interested in reinforcement learning and its applications in robotics. My research asks how robots can learn to plan and execute a sequence of movements from a single decision. I study this question using movement primitives and off-policy reinforcement learning.
 
