@@ -55,6 +55,13 @@ ninja.data = [{
           window.open("https://www.linkedin.com/in/ansh-prakash-54b806163", "_blank");
         },
       },{
+        id: 'social-scholar',
+        title: 'Google Scholar',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://scholar.google.com/citations?user=Ot2XajQAAAAJ", "_blank");
+        },
+      },{
         id: 'social-email',
         title: 'email',
         section: 'Socials',
