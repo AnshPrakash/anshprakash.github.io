@@ -51,3 +51,23 @@ body.sticky-bottom-footer {
 *****************************************************************************/
 
 // TODO: redefine projects layout.
+
+.publications .author > em {
+  font-weight: bold;
+}
+
+article .profile.home-portrait {
+  width: 200px;
+
+  @media (max-width: 575.98px) {
+    float: none !important;
+    width: 140px;
+    margin: 0 auto 1rem;
+  }
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--global-theme-color) !important;
+  outline-offset: 2px;
+}

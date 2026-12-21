@@ -1,27 +1,31 @@
 ---
 layout: about
-title: about
+title: About
 permalink: /
-subtitle: 
+subtitle: M.Sc. in Artificial Intelligence and Machine Learning, TU Darmstadt · Student Research Assistant, DFKI
 
 profile:
   align: right
-  image: 
-  image_circular: false # crops the image to make it circular
-  more_info: >
+  image: ansh-prakash.webp
+  image_circular: false
 
-
-selected_papers: false # includes a list of papers marked as "selected={true}"
-social: false # includes social icons at the bottom of the page
+selected_papers: true
+social: false
 
 announcements:
-  enabled: true # includes a list of news items
-  scrollable: true # adds a vertical scroll bar if there are more than 3 news items
-  limit: 5 # leave blank to include all the news in the `_news` folder
+  enabled: true
+  scrollable: false
+  limit: 5
 
 latest_posts:
   enabled: true
-  scrollable: true # adds a vertical scroll bar if there are more than 3 new posts items
-  limit: 3 # leave blank to include all the blog posts
-
+  scrollable: false
+  limit: 3
 ---
+
+{% assign contacts = site.data.socials %}
+[GitHub](https://github.com/{{ contacts.github_username }}) · [LinkedIn](https://www.linkedin.com/in/{{ contacts.linkedin_username }}/){% if contacts.email != blank %} · [Email](mailto:{{ contacts.email }}){% endif %}
+
+I’m interested in reinforcement learning and its applications in robotics. My research asks how robots can learn to plan and execute a sequence of movements from a single decision. I study this question using movement primitives and off-policy reinforcement learning.
+
+At DFKI, I work on teaching a humanoid robot to skateboard without vision. Before moving to Darmstadt, I studied computer science at IIT Delhi and worked as a data engineer at Samsung R&D Institute India.
