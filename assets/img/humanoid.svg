@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <title>Humanoid robot</title>
+  <rect x="1" y="12" width="30" height="10" rx="3" fill="#4985ab"/>
+  <path d="M4 13Q4 2 16 2T28 13V20L22 28Q21 30 18 30H14Q11 30 10 28L4 20Z" fill="#e1eff8" stroke="#315f86" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="6" y="10" width="20" height="11" rx="5" fill="#102c43"/>
+  <path d="M12 14V17M20 14V17" stroke="#70edff" stroke-width="3" stroke-linecap="round"/>
+  <path d="M14 25H18" stroke="#315f86" stroke-width="2" stroke-linecap="round"/>
+</svg>
