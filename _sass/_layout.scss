@@ -59,6 +59,10 @@ body.sticky-bottom-footer {
 article .profile.home-portrait {
   width: 200px;
 
+  img.rounded {
+    border-radius: 1rem !important;
+  }
+
   @media (max-width: 575.98px) {
     float: none !important;
     width: 140px;
