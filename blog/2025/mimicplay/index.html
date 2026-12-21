@@ -88,8 +88,8 @@ Dataset: data/demo_0/user_acting, shape=(27, 1), dtype=float64
 </span>    <span class="n">eef_pos</span> <span class="o">=</span> <span class="n">eef_pos</span><span class="p">.</span><span class="nf">squeeze</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>  <span class="c1"># now (605, 3)
 </span>
     <span class="c1"># Extract images if needed
-</span>    <span class="n">agentview_img</span> <span class="o">=</span> <span class="n">f</span><span class="p">[</span><span class="sh">"</span><span class="s">data/demo_0/obs/agentview_image</span><span class="sh">"</span><span class="p">][:]</span> 
-    <span class="n">agentview_img2</span> <span class="o">=</span> <span class="n">f</span><span class="p">[</span><span class="sh">"</span><span class="s">data/demo_0/obs/agentview_image_2</span><span class="sh">"</span><span class="p">][:]</span> 
+</span>    <span class="n">agentview_img</span> <span class="o">=</span> <span class="n">f</span><span class="p">[</span><span class="sh">"</span><span class="s">data/demo_0/obs/agentview_image</span><span class="sh">"</span><span class="p">][:]</span>
+    <span class="n">agentview_img2</span> <span class="o">=</span> <span class="n">f</span><span class="p">[</span><span class="sh">"</span><span class="s">data/demo_0/obs/agentview_image_2</span><span class="sh">"</span><span class="p">][:]</span>
 
 <span class="c1"># --- Save raw 3D positions ---
 </span><span class="n">np</span><span class="p">.</span><span class="nf">savetxt</span><span class="p">(</span><span class="n">os</span><span class="p">.</span><span class="n">path</span><span class="p">.</span><span class="nf">join</span><span class="p">(</span><span class="n">out_dir</span><span class="p">,</span> <span class="sh">"</span><span class="s">robot0_eef_pos.txt</span><span class="sh">"</span><span class="p">),</span> <span class="n">eef_pos</span><span class="p">,</span> <span class="n">fmt</span><span class="o">=</span><span class="sh">"</span><span class="s">%.6f</span><span class="sh">"</span><span class="p">)</span>
@@ -121,8 +121,8 @@ Dataset: data/demo_0/user_acting, shape=(27, 1), dtype=float64
 
 
 <span class="c1"># --- Project and overlay ---
-</span><span class="n">left_count</span><span class="p">,</span> <span class="n">right_count</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span>         
-<span class="n">both_count</span><span class="p">,</span> <span class="n">none_count</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span>          
+</span><span class="n">left_count</span><span class="p">,</span> <span class="n">right_count</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span>
+<span class="n">both_count</span><span class="p">,</span> <span class="n">none_count</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span>
 
 <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="p">(</span><span class="n">pos</span><span class="p">,</span> <span class="n">img1</span><span class="p">,</span> <span class="n">img2</span><span class="p">)</span> <span class="ow">in</span> <span class="nf">enumerate</span><span class="p">(</span><span class="nf">tqdm</span><span class="p">(</span><span class="nf">zip</span><span class="p">(</span><span class="n">eef_pos</span><span class="p">,</span> <span class="n">agentview_img</span><span class="p">,</span> <span class="n">agentview_img2</span><span class="p">),</span> <span class="n">total</span><span class="o">=</span><span class="nf">len</span><span class="p">(</span><span class="n">eef_pos</span><span class="p">))):</span>
     <span class="n">uv1</span> <span class="o">=</span> <span class="n">ZEDA_LEFT_CAM</span><span class="p">.</span><span class="nf">project_point</span><span class="p">(</span><span class="n">pos</span><span class="p">).</span><span class="nf">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
@@ -225,7 +225,7 @@ Dataset: data/demo_0/user_acting, shape=(27, 1), dtype=float64
 <span class="k">while</span> <span class="ow">not</span> <span class="nf">shutting_down</span><span class="p">():</span>
     <span class="c1"># 2. Wait until *all* topics have fresh data newer than last_obs_time + dt
 </span>    <span class="k">if</span> <span class="nf">all_topics_ready</span><span class="p">(</span><span class="n">threshold_time</span><span class="o">=</span><span class="n">last_obs_time</span> <span class="o">+</span> <span class="n">dt</span><span class="p">):</span>
-        
+
         <span class="c1"># 3. Snapshot the latest messages and timestamps
 </span>        <span class="n">msgs</span><span class="p">,</span> <span class="n">times</span> <span class="o">=</span> <span class="nf">snapshot_latest_messages</span><span class="p">()</span>
 
