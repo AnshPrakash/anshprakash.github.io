@@ -23,7 +23,7 @@ layout: default
         {% else %}
           {% assign profile_image_class = 'img-fluid z-depth-1 rounded' %}
         {% endif %}
-        {% assign sizes = "(min-width: 576px) 200px, 140px" %}
+        {% assign sizes = '(min-width: 576px) 200px, 140px' %}
         {%
           include figure.liquid loading="eager" path=profile_image_path class=profile_image_class sizes=sizes alt="Ansh Prakash"
           cache_bust=true

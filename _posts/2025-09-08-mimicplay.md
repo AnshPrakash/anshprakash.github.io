@@ -9,7 +9,6 @@ related_publications: true
 related_posts: false
 giscus_comments: false
 
-
 authors:
   - name: Ansh Prakash
     url: "https://github.com/AnshPrakash"
@@ -23,7 +22,6 @@ authors:
     url: https://pearl-lab.com/people/franziska-herbert/
     affiliations:
       name: TU Darmstadt
-  
 
 bibliography: 2025-09-08-mimicplay.bib
 
@@ -39,12 +37,12 @@ toc:
   - name: MimicPlay
   - name: Implementation
     subsections:
-    - name: Comparison Between Original and Our Setup
-    - name: Franka Teleoperation system
-    - name: Data Collection Pipeline
-      subsections:
-        - name: Human Play data
-        - name: Low level Teleoperation Data
+      - name: Comparison Between Original and Our Setup
+      - name: Franka Teleoperation system
+      - name: Data Collection Pipeline
+        subsections:
+          - name: Human Play data
+          - name: Low level Teleoperation Data
   - name: Learning
     subsections:
       - name: High Level Latent Planner
@@ -82,16 +80,17 @@ _styles: >
     font-size: 16px;
   }
 ---
+
 ## Introduction
 
 Teaching robots to carry out general-purpose manipulation tasks efficiently has been a long-standing challenge. Recent advances in Imitation Learning (IL) have made notable progress toward this objective, particularly through supervised training with human teleoperation demonstrations or expert policy trajectories <d-cite key="pomerleau1988alvinn"> </d-cite> <d-cite key="zhang2018deep"> </d-cite> .
 Although promising, imitation learning has mostly been restricted to short-horizon skills, as collecting demonstrations for long-horizon, real-world tasks is time-consuming and labor-intensive.
 Two connected directions have emerged in recent literature to scale up imitation learning to complex
-long-horizon tasks: *hierarchical imitation learning* and *learning from play data*.
-1. **Hierarchical imitation learning** improves sample efficiency by breaking down end-to-end deep imitation learning into two stages: learning high-level planners and low-level visuomotor controllers  <d-cite key="mandlekar2020learning"> </d-cite> <d-cite key="shiarlis2018taco"> </d-cite> .
+long-horizon tasks: _hierarchical imitation learning_ and _learning from play data_.
+
+1. **Hierarchical imitation learning** improves sample efficiency by breaking down end-to-end deep imitation learning into two stages: learning high-level planners and low-level visuomotor controllers <d-cite key="mandlekar2020learning"> </d-cite> <d-cite key="shiarlis2018taco"> </d-cite> .
 
 2. **Learning from play data** uses a different type of robot training data known as play data <d-cite key="lynch2020play"> </d-cite>, which is collected via human-operated robots exploring their environment without explicit task instructions. Such data captures more diverse behaviors and situations than task-specific demonstrations <d-cite key="lynch2020play"> </d-cite> <d-cite key="cui2022play"> </d-cite>. Methods that leverage play data typically train hierarchical policies, where the high-level planner models intent and the low-level controllers handle goal-directed actions <d-cite key="lynch2020play"> </d-cite>. Nonetheless, collecting real-world play data is resource-intensive; for instance, C-BeT <d-cite key="cui2022play"> </d-cite> requires 4.5 hours of play data for manipulation skills in one scene, while TACO-RL <d-cite key="rosete2022latent"> </d-cite> needs 6 hours for a single 3D tabletop environment.
-
 
 <!-- Ease of collecting human play data -->
 <div class="row mt-3">
@@ -103,19 +102,17 @@ long-horizon tasks: *hierarchical imitation learning* and *learning from play da
     Fig1<d-cite key="wang2023mimicplaylonghorizonimitationlearning"></d-cite>: Humans can complete long-horizon tasks much faster than teleoperated robots. Inspired by this, MIMICPLAY<d-cite key="wang2023mimicplaylonghorizonimitationlearning"></d-cite> is implemented as a hierarchical imitation learning framework that learns high-level planning from inexpensive human play data and low-level control policies from a small set of multi-task teleoperated robot demonstrations.
 </div>
 
-
 MimicPlay <d-cite key="wang2023mimicplaylonghorizonimitationlearning"></d-cite> suggests that data for learning both high-level planning and low-level control can take various forms, potentially lowering the cost of imitation learning for complex, long-horizon tasks.
 
 Building on this idea, the authors propose a learning paradigm where robots acquire high-level plans from human play data, in which humans freely interact with the environment using their hands. This type of data is faster and easier to gather than robot teleoperation data, enabling large-scale collection that captures a wide range of behaviors and scenarios <a href="#fig:humanplay-collection">Fig 1</a>.
 
 Subsequently, the robot learns low-level manipulation policies from a limited set of demonstrations collected via human teleoperation. While demonstration data is more expensive to obtain, it avoids the challenges arising from differences between human and robot embodiments.
 
-
 <div class="row mt-3">
     <div class="col-sm text-center">
         {% include figure.liquid loading="eager" path="assets/img/mimicplay/mimic-play-inspiration.png" class="img-fluid rounded z-depth-1" zoomable=true %}
     </div>
-</div>    
+</div>
 
 <div class="row mt-3">
   <div class="col-sm text-center">
@@ -127,25 +124,17 @@ Subsequently, the robot learns low-level manipulation policies from a limited se
     Human is able to complete a long-horizon task much faster than a teleoperated robot. This observation is the inspiration for MimicPlay, a hierarchical imitation learning algorithm that learns a high-level planner from cheap human play data and a low-level control policy from a small amount of multi-task teleoperated robot demonstrations.
 </div>
 
-
-
-
 ---
 
 ## Related Works
 
-**Imitation learning from demonstrations**: Imitation Learning (IL) enables robots to perform various manipulation tasks <d-cite key="calinon2010learning"></d-cite>, <d-cite key="ijspeert2002movement"></d-cite> , <d-cite key="schaal1999imitation"></d-cite> , <d-cite key="kober2010imitation"></d-cite> , <d-cite key="englert2018manipulation"></d-cite> , <d-cite key="finn2017oneshot"></d-cite> , <d-cite key="billard2008rpd"></d-cite> , <d-cite key="argall2009survey"></d-cite> . Classical methods like DMP and PrMP <d-cite key="schaal2006dmp"></d-cite>, <d-cite key="kober2009primitives"></d-cite>, <d-cite key="paraschos2013promp"></d-cite>, <d-cite key="paraschos2018promp"></d-cite> are sample-efficient but limited with high-dimensional inputs and closed-loop control. Deep IL approaches <d-cite key="mandlekar2021offline"></d-cite>, <d-cite key="zhang2018deep"></d-cite>, <d-cite key="mandlekar2020learning"></d-cite>, <d-cite key="lynch2020grounding"></d-cite>, <d-cite key="reed2022gato"></d-cite>, <d-cite key="lee2022multimodal"></d-cite>, <d-cite key="shridhar2022cliport"></d-cite>  offer more flexibility but require many human demonstrations, which is labor-intensive <d-cite key="jang2022bcz"></d-cite>, <d-cite key="shafiullah2022robosuite"></d-cite>. MimicPlay reduces this burden by leveraging easily collected human play data, minimizing the need for on-robot demonstrations.
+**Imitation learning from demonstrations**: Imitation Learning (IL) enables robots to perform various manipulation tasks <d-cite key="calinon2010learning"></d-cite>, <d-cite key="ijspeert2002movement"></d-cite> , <d-cite key="schaal1999imitation"></d-cite> , <d-cite key="kober2010imitation"></d-cite> , <d-cite key="englert2018manipulation"></d-cite> , <d-cite key="finn2017oneshot"></d-cite> , <d-cite key="billard2008rpd"></d-cite> , <d-cite key="argall2009survey"></d-cite> . Classical methods like DMP and PrMP <d-cite key="schaal2006dmp"></d-cite>, <d-cite key="kober2009primitives"></d-cite>, <d-cite key="paraschos2013promp"></d-cite>, <d-cite key="paraschos2018promp"></d-cite> are sample-efficient but limited with high-dimensional inputs and closed-loop control. Deep IL approaches <d-cite key="mandlekar2021offline"></d-cite>, <d-cite key="zhang2018deep"></d-cite>, <d-cite key="mandlekar2020learning"></d-cite>, <d-cite key="lynch2020grounding"></d-cite>, <d-cite key="reed2022gato"></d-cite>, <d-cite key="lee2022multimodal"></d-cite>, <d-cite key="shridhar2022cliport"></d-cite> offer more flexibility but require many human demonstrations, which is labor-intensive <d-cite key="jang2022bcz"></d-cite>, <d-cite key="shafiullah2022robosuite"></d-cite>. MimicPlay reduces this burden by leveraging easily collected human play data, minimizing the need for on-robot demonstrations.
 
 **Hierarchical imitation learning** Previous methods for hierarchical policy learning relied solely on costly teleoperated robot demonstrations for both planning and control. In contrast, Mimicplay's approach combines inexpensive human play data for high-level planning with a small amount of robot demonstrations for low-level control, improving planning ability while reducing data requirements.
 
-
-
-**Learning from human videos**  Previous work has explored using large-scale human video data to support robot policy learning , with approaches like R3M <d-cite key="tobin2017domain"></d-cite> and MVP <d-cite key="andrychowicz2020learning"></d-cite> leveraging the Ego4D dataset <d-cite key="akkaya2019solving"></d-cite>  to pretrain visual representations. However, domain diversity makes transferring these features to specific manipulation tasks difficult, and even simple augmentations can be similarly effective <d-cite key="rahmatizadeh2018vision"></d-cite> . To reduce this gap, some methods use in-domain human videos, enabling sample-efficient reward shaping and imitation learning, though they mainly extract rewards or features rather than aiding low-level action generation. In contrast, Mimicplay's work derives trajectory-level task plans from human play data, offering high-level guidance that improves low-level control in long-horizon manipulation tasks.
-
-
+**Learning from human videos** Previous work has explored using large-scale human video data to support robot policy learning , with approaches like R3M <d-cite key="tobin2017domain"></d-cite> and MVP <d-cite key="andrychowicz2020learning"></d-cite> leveraging the Ego4D dataset <d-cite key="akkaya2019solving"></d-cite> to pretrain visual representations. However, domain diversity makes transferring these features to specific manipulation tasks difficult, and even simple augmentations can be similarly effective <d-cite key="rahmatizadeh2018vision"></d-cite> . To reduce this gap, some methods use in-domain human videos, enabling sample-efficient reward shaping and imitation learning, though they mainly extract rewards or features rather than aiding low-level action generation. In contrast, Mimicplay's work derives trajectory-level task plans from human play data, offering high-level guidance that improves low-level control in long-horizon manipulation tasks.
 
 **Learning from play data** The proposed approach extends prior work on learning from play <d-cite key="yu2018one"></d-cite>, <d-cite key="lynch2020play"></d-cite>, <d-cite key="cui2022play"></d-cite> by replacing labor-intensive teleoperated play data with human play data collected through freehand interactions with the environment. This strategy provides rich trajectory-level guidance in only minutes, enabling robots to master complex long-horizon tasks with less than 30 minutes of teleoperation data.
-
 
 ---
 
@@ -170,29 +159,23 @@ $$
 
 The final learning objective of our GMM model is to minimize the `negative log-likelihood` of the detected 3D human hand trajectory $$ \tau $$ as
 
-
 $$
-\mathcal{L}_{\text{GMM}}(\theta) = - \mathbb{E}_{\tau} \left[ 
-\log \left( \sum_{k=1}^{K} \eta_k \, \mathcal{N}(\tau \mid \mu_k, \sigma_k) \right) 
+\mathcal{L}_{\text{GMM}}(\theta) = - \mathbb{E}_{\tau} \left[
+\log \left( \sum_{k=1}^{K} \eta_k \, \mathcal{N}(\tau \mid \mu_k, \sigma_k) \right)
 \right],
 \quad \text{where } 0 \leq \eta_k \leq 1, \; \sum_{k=1}^{K} \eta_k = 1.
 $$
 
 **Handling visual gap between human and robot domains.** The setup assumes humans and robots act in the same environment, but visual differences between domains hinder transferring the latent planner to robot control. To bridge this gap, the method minimizes the distance between human and robot feature embeddings (distribution's mean and variance) $$ Q^h = E(o^h) $$ and $$ Q^r = E(o^r) $$ using a KL divergence loss: {% raw %}
-$$
-\mathcal{L}_{\text{KL}} = D_{\text{KL}}(Q^r \; || \; Q^h)
-$$
+$$ \mathcal{L}_{\text{KL}} = D_{\text{KL}}(Q^r \; || \; Q^h) $$
 {% endraw %}
 
+Importantly, this does not require paired human–robot video data—$V^h$ and $V^r$ may involve different behaviors or tasks. Only image frames are needed to reduce the representation gap. The final loss for training the latent planner is defined as: $$ \mathcal{L} = \mathcal{L}_{\text{GMM}} + \lambda \cdot \mathcal{L}_{\text{KL}}, $$ where $$ \lambda $$ is a hyperparameter balancing the two losses.
 
+**Plan-guided multi-task imitation learning** MIMICPLAY addresses multi-task imitation learning, where a single policy is trained to execute multiple goal-conditioned tasks. Unlike prior end-to-end approaches <d-cite key="cui2022play"></d-cite>, <d-cite key="yu2018one"></d-cite>, <d-cite key="andrychowicz2017her"></d-cite> that require large amounts of teleoperation data (e.g., 4.5–6 hours <d-cite key="cui2022play"></d-cite>, <d-cite key="rosete2022latent"></d-cite>), MIMICPLAY leverages a latent planner $P$ pretrained on just 10 minutes of human play data to compress high-dimensional inputs into low-dimensional latent plans $p_t$. These latent plans provide rich 3D guidance, allowing the low-level policy $\pi$ to efficiently learn the mapping from plans $p_t$ to actions $a_t$.
 
-Importantly, this does not require paired human–robot video data—$V^h$ and $V^r$ may involve different behaviors or tasks. Only image frames are needed to reduce the representation gap. The final loss for training the latent planner is defined as: $$ \mathcal{L} = \mathcal{L}_{\text{GMM}} + \lambda \cdot \mathcal{L}_{\text{KL}}, $$  where $$ \lambda $$ is a hyperparameter balancing the two losses.
-
-**Plan-guided multi-task imitation learning**  MIMICPLAY addresses multi-task imitation learning, where a single policy is trained to execute multiple goal-conditioned tasks. Unlike prior end-to-end approaches <d-cite key="cui2022play"></d-cite>, <d-cite key="yu2018one"></d-cite>, <d-cite key="andrychowicz2017her"></d-cite> that require large amounts of teleoperation data (e.g., 4.5–6 hours <d-cite key="cui2022play"></d-cite>, <d-cite key="rosete2022latent"></d-cite>), MIMICPLAY leverages a latent planner $P$ pretrained on just 10 minutes of human play data to compress high-dimensional inputs into low-dimensional latent plans $p_t$. These latent plans provide rich 3D guidance, allowing the low-level policy $\pi$ to efficiently learn the mapping from plans $p_t$ to actions $a_t$.
-
-**Video prompting for latent plan generation.** 
+**Video prompting for latent plan generation.**
 Instructing a robot to perform long-horizon visuomotor tasks is challenging due to complex goal specifications. The latent planner $$ P $$, trained on human play videos, can interpolate 3D-aware task-level plans directly from human motion, serving as an interface for guiding long-horizon manipulation. Specifically, a one-shot video $$ V $$ (either human $$ V^h $$ or robot $$ V^r $$) is used as a goal prompt for the pretrained planner to generate robot-executable latent plans $$ p_t $$. The video is first converted into a sequence of image frames, and at each time step, the high-level planner $$ P $$ takes the current frame $$ g_t $$ as a goal input to produce a latent plan $$ p_t $$, which guides the low-level action $$ a_t $$. After executing $$ a_t $$, the next frame in the sequence is used as the new goal image.
-
 
 <!--  laten planner -->
 <div class="row mt-3">
@@ -210,10 +193,7 @@ Instructing a robot to perform long-horizon visuomotor tasks is challenging due 
 
 ## Implementation
 
-
-
 ### Comparison Between Original and Our Setup
-
 
 <div class="row mt-3">
     <div class="col-sm text-center">
@@ -233,10 +213,6 @@ Instructing a robot to perform long-horizon visuomotor tasks is challenging due 
     Original Robot setup from Mimicplay authors
 </div>
 
-
-
-
-
 ### Franka Teleoperation system
 
 We developed our own teleoperation system to collect low-level demonstration data. Using a Meta Quest VR controller, we operated the Panda arm, with the headset tracking the controller’s pose in real time. The pose differences from the controller were transformed into corresponding end-effector movements on the robot, enabling us to perform various pick-and-place tasks.
@@ -244,7 +220,6 @@ We developed our own teleoperation system to collect low-level demonstration dat
 We used a Cartesian impedance controller for safer operation and additionally calibrated gravity compensation for a different gripper. This ensures that the end-effector neither drops nor unintentionally lifts depending on the load. Instructions for calibration can be found [here](https://github.com/nbfigueroa/franka_interactive_controllers/blob/main/doc/instructions/external_tool_compensation.md).
 
 Here is the code for teleoperation: [![GitHub Repo](https://img.shields.io/badge/GitHub-Franka--Teleop-blue?logo=github)](https://github.com/AnshPrakash/franka_teleop)
-
 
 <div class="row mt-3">
     <div class="col-sm mt-3 mt-md-0">
@@ -262,7 +237,6 @@ Here is the code for teleoperation: [![GitHub Repo](https://img.shields.io/badge
 
 ### Data Collection Pipeline
 
-
 ### Human Play data
 
 We collected a dataset of human play data by zed camera in two views. Here, human play data refers to videos that capture human hand–environment interactions during manipulation tasks. In our experiments, the demonstrations primarily consist of pick-and-place activities, such as picking up a plastic chili model from one bowl and placing it into another.
@@ -276,7 +250,7 @@ The raw demonstrations are stored in MP4 format with a frame rate of 20 FPS. Aft
    We triangulate the detected hand positions to obtain their **3D coordinates in the world frame** by using the **calibrated stereo camera setup** (two synchronized viewpoints).
 
 - **Dataset conversion**
-   After extracting the image observations and the corresponding 3D hand positions, we store the processed data in the robomimic format. In addition, for each frame, we compute the trajectories of the subsequent 10 time steps based on temporal differences, and these ground-truth short-horizon trajectories are also saved in the same robomimic format.
+  After extracting the image observations and the corresponding 3D hand positions, we store the processed data in the robomimic format. In addition, for each frame, we compute the trajectories of the subsequent 10 time steps based on temporal differences, and these ground-truth short-horizon trajectories are also saved in the same robomimic format.
 
 <div class="row mt-3">
   <div class="col-sm mt-3 mt-md-0 text-center">
@@ -288,6 +262,7 @@ The raw demonstrations are stored in MP4 format with a frame rate of 20 FPS. Aft
 </div>
 
 Through the above processing pipeline, we obtain our dataset with follow stucture:
+
 ```
 Group: data/demo_0
   - attributes:
@@ -330,8 +305,8 @@ with h5py.File(hdf5_path, "r") as f:
     eef_pos = eef_pos.squeeze(axis=1)  # now (605, 3)
 
     # Extract images if needed
-    agentview_img = f["data/demo_0/obs/agentview_image"][:] 
-    agentview_img2 = f["data/demo_0/obs/agentview_image_2"][:] 
+    agentview_img = f["data/demo_0/obs/agentview_image"][:]
+    agentview_img2 = f["data/demo_0/obs/agentview_image_2"][:]
 
 # --- Save raw 3D positions ---
 np.savetxt(os.path.join(out_dir, "robot0_eef_pos.txt"), eef_pos, fmt="%.6f")
@@ -363,8 +338,8 @@ ZEDB_RIGHT_CAM = ZEDB_RIGHT_CAM.scaled(sx, sy)
 
 
 # --- Project and overlay ---
-left_count, right_count = 0, 0         
-both_count, none_count = 0, 0          
+left_count, right_count = 0, 0
+both_count, none_count = 0, 0
 
 for i, (pos, img1, img2) in enumerate(tqdm(zip(eef_pos, agentview_img, agentview_img2), total=len(eef_pos))):
     uv1 = ZEDA_LEFT_CAM.project_point(pos).astype(int)
@@ -409,8 +384,6 @@ print(f"total numbers:   {len(eef_pos)}")
 print(f"Saved projections and images in '{out_dir}/'")
 ```
 
-
-
 ### Low level Teleoperation Data
 
 We record rosbag from various topics. Here is the list of topics we record. However, this will need further post-processing because all the topics are published at different frequncies.
@@ -428,8 +401,6 @@ topics:
 ```
 
 We first estimated the frequencies of all the topics and then used our sampling algorithm to resample at a fixed frequency, corresponding to the rate at which we want our policy controller to operate.
-
-
 
 **Here is the pseudo code for our sampling algorithm which ensures equal observations from all topics:**
 
@@ -456,10 +427,7 @@ You can find the sampler package here.[![GitHub Repo](https://img.shields.io/bad
 
 Further, we transform the data into robomimic style hdf5 format [![GitHub Repo](https://img.shields.io/badge/GitHub-rosbag2hdf5-blue?logo=github)](https://github.com/AnshPrakash/MimicPlay/tree/main/rosbag2hdf5)
 
-
 > The final teleoperation dataset, formatted in **robomimic style**, is now ready to be used in the training pipeline.
-
-
 
 ```
 FILE_CONTENTS {
@@ -496,16 +464,13 @@ FILE_CONTENTS {
 
 ### High Level Latent Planner
 
-
 **Dataset**
 
 For the training of the high-level latent planner, we utilize the 7 valid demonstrations obtained after post-processing and filtering. These demonstrations are randomly split into a training set and a validation set: 6 demonstrations are assigned to the training set, while the remaining 1 demonstration is reserved for validation.
 
 To train the GMM-based high-level planner, we design the input-output structure of the training data as follow git. The inputs consist of two RGB images and the current 3D hand position. Among the two images, the current image represents the present frame, while the goal image corresponds to a frame sampled from a future time step within the same demonstration. The label for each training sample is defined as the ground-truth trajectory over the subsequent 10 time steps starting from the current frame.
 
-
 **Training**
-
 
 **Setup**
 
@@ -541,11 +506,7 @@ The training loss curves is shown as follow. From the training curves, it is evi
     </div>
 </div>
 
-
-
-
 ### Low Level Policy
-
 
 During **training**, the low-level policy receives a latent embedding of the robot’s trajectory from the high-level latent planner. This embedding provides rich contextual information, significantly reducing the need for large amounts of teleoperation data.
 
@@ -563,12 +524,9 @@ Additionally, we used `negative log likelihood` loss for training the models.
     Divergence between validation and training loss after epoch 16 occurs due to the poor performance of the high-level planner, which was unable to generalize well across similar trajectories.
 </div>
 
-
-
-During **testing**, the low-level policy instead receives a latent embedding of the human trajectory. This acts as a *human prompt*, guiding the robot to replicate the demonstrated actions. At the same time, the policy continuously collects observations from onboard cameras and proprioceptive signals (via ROS topics) at the desired frequency.
+During **testing**, the low-level policy instead receives a latent embedding of the human trajectory. This acts as a _human prompt_, guiding the robot to replicate the demonstrated actions. At the same time, the policy continuously collects observations from onboard cameras and proprioceptive signals (via ROS topics) at the desired frequency.
 
 Below is the pseudocode illustrating how the system acquires observations at a fixed frequency in the real robot setup:
-
 
 ```python
 
@@ -580,7 +538,7 @@ dt = 1 / target_frequency
 while not shutting_down():
     # 2. Wait until *all* topics have fresh data newer than last_obs_time + dt
     if all_topics_ready(threshold_time=last_obs_time + dt):
-        
+
         # 3. Snapshot the latest messages and timestamps
         msgs, times = snapshot_latest_messages()
 
@@ -601,9 +559,7 @@ while not shutting_down():
 
 > Actual code for reference here [![GitHub Repo](https://img.shields.io/badge/GitHub-PolicyController-blue?logo=github)](https://github.com/AnshPrakash/franka_teleop/blob/b088a9c38e2cb60ba15d4b1b7c3e7edeb2698313/scripts/policy_controller.py#L345)
 
-
 In the original paper, the robot policy operated at 17 Hz. However, our ZED camera could capture observations at a maximum frequency of 14 Hz, which set the upper bound for our deployed policy. Ultimately, we chose to run the robot policy at 13 Hz.
-
 
 <!-- Low level policy -->
 <div class="row mt-3">
@@ -616,13 +572,11 @@ In the original paper, the robot policy operated at 17 Hz. However, our ZED came
     The latent planner takes the current observation and a goal image (from the human prompt) to generate a latent trajectory plan. The low-level policy then combines this latent plan with image observations and proprioceptive inputs to sample actions from a GMM, whose parameters are determined by a GPT model followed by an MLP layer <d-cite key="wang2023mimicplaylonghorizonimitationlearning"></d-cite>.
 </div>
 
-
 ### Experiments
 
 #### High Level Planner
 
 Based on the implementation details described earlier, we trained the high-level planner using the processed human play dataset. After configuring the model and hyperparameters as specified in the Implementation section, we obtained the test results, which are reported below.
-
 
 #### Test Results
 
@@ -688,8 +642,6 @@ As shown in the figure, both the training loss curves and the mean squared error
   For the predicted trajectory, the color gradually fades with increasing time steps, indicating the temporal progression of the plan.
 </div>
 
-
-
 ### Low-Level Policy — Policy Controller (Live System)
 
 [![GitHub Repo](https://img.shields.io/badge/GitHub-PolicyController-blue?logo=github)](https://github.com/AnshPrakash/franka_teleop/blob/robot-policy/scripts/policy_controller.py)
@@ -697,7 +649,6 @@ As shown in the figure, both the training loss curves and the mean squared error
 **Multi-Stage Success Evaluation.** We evaluated the low-level policy using a three-stage success metric: (1) grasping the target object, (2) reaching the designated drop location, and (3) placing the object correctly. The policy achieved a 0% success rate at the first stage, which consequently led to failure in the subsequent stages. Nonetheless, we have clear insights into understanding of the underlying causes.
 
 Here is our evaluation video results:
-
 
 <div class="row mt-3">
     <div class="col-sm mt-3 mt-md-0">
@@ -728,32 +679,27 @@ Here is our evaluation video results:
   </div>
 </div>
 
-
-
 <div class="caption">
     Robot policy consistently follows the same path regardless of the human prompt, indicating overtraining. While the best-epoch model showed more variation, their movements were too erratic to safely evaluate on the real robot
 </div>
-
 
 ##### Key Limitations Observed
 
 1. **High-Level Planner — Poor Embedding Quality**
 
-   * We found that the high-level planner produced **high prediction errors** for trajectories, which possibly resulted in **poor latent embeddings**.
-   * Through hyperparameter tuning, we discovered that our dataset required **fewer modes**(num_mode = 2 worked the best for two views high level latent planner)  for accurate trajectory prediction.
-   * Due to these weak embeddings, the low-level policy suffered from **poor representations** (see MSE error of the single-view high-level planner), which prevented it from fully leveraging the benefits of human guidance.
+   - We found that the high-level planner produced **high prediction errors** for trajectories, which possibly resulted in **poor latent embeddings**.
+   - Through hyperparameter tuning, we discovered that our dataset required **fewer modes**(num_mode = 2 worked the best for two views high level latent planner) for accurate trajectory prediction.
+   - Due to these weak embeddings, the low-level policy suffered from **poor representations** (see MSE error of the single-view high-level planner), which prevented it from fully leveraging the benefits of human guidance.
 
 2. **Absence of Wrist Camera**
 
-   * There was a significant **distribution shift** between training and evaluation image inputs from the front and back cameras.
-   * The original authors used a **wrist-mounted camera** to help stabilize the robot policy. However, we could not include one in our setup due to **shared robot setup with another group**.
-   * Adding a wrist camera in our setup would likely **reduce distribution shift** and improve performance—**provided that a robust latent embedding of the human prompt is available**.
+   - There was a significant **distribution shift** between training and evaluation image inputs from the front and back cameras.
+   - The original authors used a **wrist-mounted camera** to help stabilize the robot policy. However, we could not include one in our setup due to **shared robot setup with another group**.
+   - Adding a wrist camera in our setup would likely **reduce distribution shift** and improve performance—**provided that a robust latent embedding of the human prompt is available**.
 
 3. **Human playdata collection** We observed that keeping our hands consistently within the camera frame is crucial; otherwise, the training data becomes corrupted with noisy trajectories.
 
-
 **Additionally, Lab Constraints**: The robot became unavailable at a certain point, which limited our ability to re-evaluate the low-level policy with the improved high-level planner and prevented a fully iterative process.
-
 
 ---
 
@@ -806,8 +752,6 @@ MimicPlay demonstrates how to leverage inexpensive human play data alongside lim
 We would like to thank our supervisor, [Franziska Herbert](https://pearl-lab.com/people/franziska-herbert/), for her guidance and support throughout this project. We also extend our gratitude to the course organizer and the lab staff for providing the resources and assistance that made this work possible. Finally, we thank the authors of [**MimicPlay**](https://mimic-play.github.io/) for making their code publicly available.
 
 ---
-
-
 
 ### BibTeX
 

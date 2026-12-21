@@ -50,7 +50,9 @@
     <!-- Title -->
     <div class="title">
       {% if entry.arxiv %}
-        <strong><a href="https://arxiv.org/abs/{{ entry.arxiv }}">{{ entry.title }}</a></strong>
+        <strong
+          ><a href="https://arxiv.org/abs/{{ entry.arxiv }}">{{ entry.title }}</a></strong
+        >
       {% else %}
         {{ entry.title }}
       {% endif %}
@@ -193,15 +195,25 @@
         {% endunless %}
         · <a href="{{ pdf_url }}">PDF</a>
       {% endif %}
-      {% if entry.workshop_pdf %} · <a href="{{ entry.workshop_pdf }}">Workshop PDF</a>{% endif %}
-      {% if entry.website %} · <a href="{{ entry.website }}">Website</a>{% endif %}
+      {% if entry.workshop_pdf %}
+        · <a href="{{ entry.workshop_pdf }}">Workshop PDF</a>
+      {%- endif %}
+      {% if entry.website %}
+        · <a href="{{ entry.website }}">Website</a>
+      {%- endif %}
     </div>
     <div class="periodical">
       {{ entry.note | strip }}
     </div>
 
-    {% if entry.workshops %}<div>{{ entry.workshops }}</div>{% endif %}
-    {% if entry.award_venue %}<div><strong>{{ entry.award_name }}</strong> — {{ entry.award_venue }}</div>{% endif %}
+    {% if entry.workshops %}
+      <div>{{ entry.workshops }}</div>
+    {% endif %}
+    {% if entry.award_venue %}
+      <div>
+        <strong>{{ entry.award_name }}</strong> — {{ entry.award_venue }}
+      </div>
+    {% endif %}
 
     <!-- Links/Buttons -->
     <div class="links">
